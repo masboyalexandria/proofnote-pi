@@ -1,0 +1,1 @@
+{"description":"ProofNote — verifiable Pi receipts & agreements (Pi Next hackathon entry)","engines":{"node":">=18"},"name":"proofnote-pi","private":true,"scripts":{"dev":"node dev-server.js","test":"node test/smoke.test.js"},"version":"0.1.0","dependencies":{"@vercel/blob":"^2.9.0"}}

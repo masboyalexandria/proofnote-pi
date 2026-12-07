@@ -1,0 +1,1 @@
+{"cleanUrls":true,"rewrites":[{"destination":"/api/agreement-confirm?id=:id","source":"/api/agreements/:id/confirm"},{"destination":"/api/agreement?id=:id","source":"/api/agreements/:id"},{"destination":"/api/verify?id=:id","source":"/api/verify/:id"}],"version":2}

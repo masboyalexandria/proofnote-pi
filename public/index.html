@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProofNote — Verifiable Pi Receipts &amp; Agreements</title>
+<meta name="description" content="Turn any Pi payment into a receipt both sides can verify. Create an agreement, pay in Pi, and share a proof link anyone can check.">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/styles.css">
+<script src="https://sdk.minepi.com/pi-sdk.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><img src="/logo.svg" alt="" width="30" height="30"><span>ProofNote</span></div>
+  <div id="sessionBox" class="session"></div>
+</header>
+
+<div id="previewBanner" class="banner hidden">
+  Preview mode — payments here are simulated so you can walk the flow outside Pi Browser. Real Pi payments happen inside Pi Browser.
+</div>
+<div id="browserBanner" class="banner hidden">
+  You are viewing ProofNote outside Pi Browser. You can verify any receipt below. To create agreements and pay, open ProofNote in Pi Browser.
+</div>
+
+<main>
+  <section class="hero">
+    <h1>Every Pi payment deserves a receipt both sides can trust.</h1>
+    <p>Create an agreement, pay in Pi, and get a verifiable receipt — no more screenshot disputes.</p>
+    <div class="hero-actions">
+      <button id="signInBtn" class="btn primary">Sign in with Pi</button>
+      <button id="tryPreviewBtn" class="btn ghost hidden">Try preview</button>
+    </div>
+    <ol class="steps">
+      <li><strong>1. Agree</strong><span>Write the deal: who, how much Pi, what for.</span></li>
+      <li><strong>2. Pay</strong><span>Pay with the official Pi payment flow.</span></li>
+      <li><strong>3. Prove</strong><span>Share the receipt ID. Anyone can verify it.</span></li>
+    </ol>
+  </section>
+
+  <section class="card" id="verifyCard">
+    <h2>Verify a receipt</h2>
+    <p class="muted">Enter a receipt ID to check its status and integrity. Works without sign-in.</p>
+    <form id="verifyForm" class="row">
+      <input id="verifyInput" type="text" placeholder="e.g. PN-DEMO0001" autocomplete="off" required>
+      <button class="btn primary" type="submit">Verify</button>
+    </form>
+    <div id="verifyResult" class="result"></div>
+  </section>
+
+  <section class="card hidden" id="createCard">
+    <h2>New agreement</h2>
+    <form id="createForm">
+      <label>Title<input name="title" required maxlength="120" placeholder="e.g. Logo design payment"></label>
+      <label>Counterparty Pi username<input name="counterparty" required maxlength="40" placeholder="e.g. pioneer_name"></label>
+      <label>Amount (Pi)<input name="amountPi" required type="number" min="0.0001" step="any" placeholder="e.g. 12.5"></label>
+      <label>Terms<textarea name="terms" required maxlength="500" rows="3" placeholder="What is being paid for, and when is it complete?"></textarea></label>
+      <button class="btn primary block" type="submit">Create agreement</button>
+    </form>
+    <div id="createResult" class="result"></div>
+  </section>
+
+  <section class="card hidden" id="mineCard">
+    <h2>My agreements</h2>
+    <div id="mineList" class="list"></div>
+  </section>
+
+  <section class="card">
+    <h2>Why Pioneers use ProofNote</h2>
+    <ul class="why">
+      <li><strong>Identity-bound:</strong> receipts carry the Pi usernames of both sides — verified humans, not anonymous wallets.</li>
+      <li><strong>Tamper-evident:</strong> every receipt is hash-chained to the previous one; altered records fail verification.</li>
+      <li><strong>On-chain proof:</strong> paid receipts store the Pi blockchain transaction ID.</li>
+      <li><strong>Two-sided:</strong> a receipt becomes CONFIRMED only when the counterparty confirms receipt.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p>ProofNote runs on Pi Network. Sign-in and payments use the official Pi SDK. <a href="/privacy.html">Privacy policy</a></p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
